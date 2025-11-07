@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray Softtech — Repairs & Tracking</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent:#00b4d8;
+  --dark:#0b1020;
+  --light:#e5e7eb;
+  --hover-glow: rgba(0,180,216,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{
+  background: linear-gradient(135deg,#0a0f1a,#111827);
+  color: var(--light);
+  min-height: 100vh;
+  overflow-x:hidden;
+}
+header{
+  position: sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--accent);
+}
+.logo{
+  font-size:1.6rem;
+  font-weight:bold;
+  overflow:hidden;
+  width:220px;
+}
+.logo span{
+  display:inline-block;
+  white-space:nowrap;
+  animation: moveText 6s linear infinite;
+  color:var(--accent);
+}
+@keyframes moveText{0%{transform:translateX(0);}50%{transform:translateX(-30%);}100%{transform:translateX(0);}}
+nav{display:flex;gap:15px;}
+nav a{
+  color: #fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 14px;
+  background: rgba(0,0,0,0.25);
+  border-radius:8px;
+  transition:0.3s;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+nav a:hover{
+  background: var(--accent);
+  color:#000;
+  box-shadow:0 0 10px var(--hover-glow);
+}
+.menu-toggle{display:none;font-size:24px;cursor:pointer;border:none;background:none;color:#fff;}
+@media(max-width:768px){
+  nav{display:none;flex-direction:column;background:rgba(255,255,255,0.15);backdrop-filter: blur(10px);position:absolute;top:60px;right:20px;border-radius:10px;padding:10px;}
+  nav.active{display:flex;}
+  .menu-toggle{display:block;}
+}
+main{padding:20px;max-width:1000px;margin:auto;}
+section{
+  background: rgba(0,0,0,0.6);
+  padding:25px;
+  border-radius:16px;
+  margin-bottom:40px;
+  box-shadow:0 0 15px rgba(0,180,216,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+section:hover{
+  transform: translateY(-5px);
+  box-shadow:0 0 25px rgba(0,180,216,0.6);
+}
+h2{color:var(--accent);text-align:center;margin-bottom:12px;font-size:1.8rem;}
+p{line-height:1.6;font-size:1rem;}
+
+/* SERVICES */
+.services-container{
+  position:relative;
+  height:200px;
+  overflow:hidden;
+  text-align:center;
+  touch-action: pan-y;
+  border-radius:12px;
+}
+.service{
+  opacity:0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:0 10px;
+  transform: translateX(50px);
+}
+.service.active{
+  opacity:1;
+  position:relative;
+  transform: translateX(0);
+}
+.dots{text-align:center;margin-top:15px;}
+.dot{
+  display:inline-block;
+  height:12px;
+  width:12px;
+  margin:0 5px;
+  background:#555;
+  border-radius:50%;
+  cursor:pointer;
+  transition:0.3s;
+}
+.dot.active{background:var(--accent);transform:scale(1.3);}
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:28px;
+  color:var(--accent);
+  background: rgba(0,0,0,0.3);
+  padding:5px 12px;
+  border-radius:50%;
+  cursor:pointer;
+  user-select:none;
+  transition:0.3s;
+}
+.arrow:hover{box-shadow:0 0 15px var(--hover-glow);}
+.arrow.left{left:10px;}
+.arrow.right{right:10px;}
+
+/* FORMS */
+form{display:flex;flex-direction:column;gap:12px;}
+input, select, textarea{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  outline:none;
+  transition:0.3s;
+}
+input:focus, select:focus, textarea:focus{
+  box-shadow:0 0 8px var(--accent);
+  border:1px solid var(--accent);
+}
+select{color:#000;background:#fff;font-weight:600;}
+button{
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:8px;
+  padding:12px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  background:#48cae4;
+  box-shadow:0 0 12px var(--hover-glow);
+}
+.extra-fields{display:none;}
+.helper{font-size:0.9rem;color:#d1d5db;}
+.extra-fields input,.extra-fields select,.extra-fields textarea{margin-bottom:10px;}
+label{margin-top:5px;}
+
+/* CONTACT INFO */
+.contact-info{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+  margin-bottom:20px;
+}
+.contact-info span{
+  background: rgba(255,255,255,0.1);
+  padding:10px 15px;
+  border-radius:10px;
+  text-align:center;
+  transition:0.3s;
+}
+.contact-info span a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+.contact-info span:hover{
+  background: var(--accent);
+  color:#000;
+  box-shadow:0 0 12px var(--hover-glow);
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><span>Ray Softtech</span></div>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<nav id="navMenu">
+  <a href="#about">About</a>
+  <a href="#myself">Myself</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+  <a href="#order">Order Service</a>
+</nav>
+</header>
+
+<main>
+<section id="about">
+<h2>About Ray Softtech</h2>
+<p>Founded in 2024, Ray Softtech provides professional phone & computer repairs, software development, web solutions, and secure lost phone tracking services. We deliver high-quality IT solutions with expertise in hardware, software, and firmware management.</p>
+</section>
+
+<section id="myself">
+<h2>About Myself</h2>
+<p>I'm <strong>Raymond Maloya</strong>, 26, founder of Ray Softtech.  
+I am a software and web developer proficient in <strong>Java, Python, C, C#, HTML, CSS, JavaScript</strong>.  
+I also specialize in phone firmware flashing, phone unlocking, computer maintenance, software troubleshooting, and IT consultancy.  
+My brother <strong>Precious Maloya</strong> (System Analyst) graduated from Bunda College.  
+We provide full-stack solutions and professional repair services for both individuals and businesses.</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services-container" id="servicesContainer">
+  <div class="arrow left" id="prev">&#10094;</div>
+  <div class="arrow right" id="next">&#10095;</div>
+  <div class="service active"><h3>Phone Repairs</h3><p>Screen, battery, charging port, firmware flashing, phone unlocking, OS installation.</p></div>
+  <div class="service"><h3>Computer Repairs</h3><p>Hardware/software maintenance, OS installation, virus removal, upgrades.</p></div>
+  <div class="service"><h3>Software Development</h3><p>Custom applications, web solutions, desktop & mobile apps.</p></div>
+  <div class="service"><h3>IT Consultancy</h3><p>Advice on networks, cybersecurity, hardware, and software systems.</p></div>
+  <div class="service"><h3>Track Lost Phones</h3><p>Track lost phones using IMEI and registered email. Authorization required for security.</p></div>
+</div>
+<div class="dots">
+  <span class="dot active" data-index="0"></span>
+  <span class="dot" data-index="1"></span>
+  <span class="dot" data-index="2"></span>
+  <span class="dot" data-index="3"></span>
+  <span class="dot" data-index="4"></span>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<div class="contact-info">
+  <span>📞 <a href="tel:+265992109667">+265 992 109 667</a></span>
+  <span>📧 <a href="mailto:phunzirom@gmail.com">phunzirom@gmail.com</a></span>
+  <span>📍 <a href="https://maps.app.goo.gl/awBYg195K5AWUNUt7" target="_blank">View on Map</a></span>
+</div>
+<form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<input type="text" name="phone" placeholder="Your Phone" required>
+<input type="text" name="location" placeholder="Your Location" required>
+<textarea name="message" rows="3" placeholder="Write your message..." required></textarea>
+<button type="submit">Send Message</button>
+<p id="contactMsg" class="helper"></p>
+</form>
+</section>
+
+<section id="order">
+<h2>Order Service</h2>
+<form id="orderForm" action="https://formspree.io/f/your-form-id" method="POST">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<input type="text" name="phone" placeholder="Your Phone" required>
+
+<select id="serviceType" name="service" required>
+  <option value="">Select your service</option>
+  <option value="phone">Phone Repair</option>
+  <option value="computer">Computer Repair</option>
+  <option value="software">Software Development</option>
+  <option value="track">Track Lost Phone (IMEI)</option>
+  <option value="other">Other</option>
+</select>
+
+<div class="extra-fields" id="phoneSub">
+  <p>Select Phone Services:</p>
+  <label><input type="checkbox" name="phoneService" value="Screen Repair"> Screen Repair</label>
+  <label><input type="checkbox" name="phoneService" value="Battery Replacement"> Battery Replacement</label>
+  <label><input type="checkbox" name="phoneService" value="Charging Port Repair"> Charging Port Repair</label>
+  <label><input type="checkbox" name="phoneService" value="Flash Firmware"> Flash Firmware</label>
+  <label><input type="checkbox" name="phoneService" value="Phone Unlocking"> Phone Unlocking</label>
+  <label><input type="checkbox" name="phoneService" value="OS Installation"> OS Installation</label>
+  <label><input type="checkbox" id="otherPhoneService" name="phoneService" value="Other"> Other</label>
+  <input type="text" id="otherPhoneText" name="otherPhoneText" placeholder="Enter other service" style="display:none;margin-top:5px;">
+</div>
+
+<div class="extra-fields" id="computerSub">
+  <select id="computerServices">
+    <option value="">Select Computer Service</option>
+    <option title="Install/reinstall operating system">OS Installation</option>
+    <option title="Remove viruses, malware, and spyware">Virus Removal</option>
+    <option title="Hardware/software upgrades">Upgrades</option>
+  </select>
+</div>
+
+<div class="extra-fields" id="trackingFields">
+  <select id="phoneModels" name="phoneModel">
+    <option value="">Select Phone Model</option>
+    <option>Samsung</option><option>iPhone</option><option>Huawei</option><option>Infinix</option>
+    <option>Tecno</option><option>Itel</option><option>Xiaomi</option><option>Oppo</option>
+    <option>Vivo</option><option>Nokia</option><option>Realme</option><option>Sony</option>
+    <option>LG</option><option>OnePlus</option><option>Google Pixel</option>
+    <option>Other (please specify)</option>
+  </select>
+  <input type="text" id="otherBrand" name="otherBrand" placeholder="Enter brand" style="display:none;">
+  <label for="dateLost">Date of Issue</label>
+  <input type="date" name="dateLost">
+  <input type="text" name="imei" placeholder="IMEI Number (15 digits)">
+  <input type="text" name="lostEmail" placeholder="Email linked to phone">
+  <input type="text" name="lostPhone" placeholder="Your phone number">
+  <textarea name="lostDesc" rows="3" placeholder="Explain how it got lost..."></textarea>
+</div>
+
+<textarea name="additionalIssue" rows="3" placeholder="Any other issue or notes..." required></textarea>
+<button type="submit">Send Order</button>
+<p id="orderMsg" class="helper"></p>
+</form>
+</section>
+
+<footer>© 2024–2025 Ray Softtech | Founder: Raymond Maloya</footer>
+
+<script>
+// Menu toggle
+const toggle=document.getElementById('menuToggle');
+const nav=document.getElementById('navMenu');
+toggle.addEventListener('click',()=>nav.classList.toggle('active'));
+
+// Services slider
+const services=document.querySelectorAll('.service');
+const dots=document.querySelectorAll('.dot');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+let current=0;
+function showService(i){
+  services.forEach(s=>s.classList.remove('active'));
+  dots.forEach(d=>d.classList.remove('active'));
+  services[i].classList.add('active');
+  dots[i].classList.add('active');
+  current=i;
+}
+prev.addEventListener('click',()=>showService((current-1+services.length)%services.length));
+next.addEventListener('click',()=>showService((current+1)%services.length));
+dots.forEach(dot=>dot.addEventListener('click',()=>showService(dot.dataset.index)));
+// Swipe
+let startX=0;
+const container=document.getElementById('servicesContainer');
+container.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;});
+container.addEventListener('touchend',e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(endX-startX>50) showService((current-1+services.length)%services.length);
+  else if(startX-endX>50) showService((current+1)%services.length);
+});
+
+// Order form dynamic fields
+const serviceType=document.getElementById('serviceType');
+const phoneSub=document.getElementById('phoneSub');
+const computerSub=document.getElementById('computerSub');
+const trackingFields=document.getElementById('trackingFields');
+const phoneModels=document.getElementById('phoneModels');
+const otherBrand=document.getElementById('otherBrand');
+const otherCheckbox = document.getElementById('otherPhoneService');
+const otherText = document.getElementById('otherPhoneText');
+
+serviceType.addEventListener('change',()=>{
+  phoneSub.style.display='none';
+  computerSub.style.display='none';
+  trackingFields.style.display='none';
+  otherText.style.display='none';
+  otherBrand.style.display='none';
+  if(serviceType.value==='phone') phoneSub.style.display='block';
+  else if(serviceType.value==='computer') computerSub.style.display='block';
+  else if(serviceType.value==='track') trackingFields.style.display='block';
+});
+phoneModels.addEventListener('change',()=>{otherBrand.style.display=phoneModels.value==='Other (please specify)'?'block':'none';});
+otherCheckbox.addEventListener('change',()=>{otherText.style.display = otherCheckbox.checked ? 'block' : 'none';});
+
+// Clear forms after submit
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('contactMsg').textContent="✅ Message sent!";
+  e.target.reset();
+});
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('orderMsg').textContent="✅ Order sent!";
+  e.target.reset();
+  phoneSub.style.display='none';
+  computerSub.style.display='none';
+  trackingFields.style.display='none';
+  otherBrand.style.display='none';
+  otherText.style.display='none';
+});
+</script>
+</body>
+</html>
